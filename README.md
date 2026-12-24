@@ -6,7 +6,7 @@ Este repositório guarda só os **instaladores** da Noosfera — o APK do celula
 - Links fixos (sempre a versão mais nova): `consciencia.eco.br/noosfera/android` e `consciencia.eco.br/noosfera/mac`
 - Os apps procuram atualização em `consciencia.eco.br/noosfera/versao` e conferem o SHA-256 do instalador antes de instalar.
 
-Cada versão é uma release com a etiqueta `android-vX.Y.Z` ou `mac-vX.Y.Z`; o corpo da release traz as notas e a linha `SHA-256: …` do instalador.
+Cada versão é uma release com a etiqueta `android-vX.Y.Z` ou `mac-vX.Y.Z`; o instalador traz a versão no nome (`Noosfera-X.Y.Z.apk` ou `Noosfera-X.Y.Z.dmg`) e o corpo da release traz as notas e a linha `SHA-256: …` do instalador.
 
 ## Publicar uma versão
 

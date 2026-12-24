@@ -4,8 +4,8 @@
 #   ./publicar.sh android 1.134.0 caminho/do.apk [notas.md] [--tambem-android]
 #   ./publicar.sh mac 1.10.1 caminho/do.dmg [notas.md]
 #
-# Cria a release android-vX.Y.Z ou mac-vX.Y.Z com o instalador de nome fixo (Noosfera-Android.apk /
-# Noosfera-Mac.dmg) e a linha "SHA-256: …" no fim das notas — é dela que os apps tiram o hash para conferir o
+# Cria a release android-vX.Y.Z ou mac-vX.Y.Z com o instalador sempre com a versão no nome
+# (Noosfera-X.Y.Z.apk / Noosfera-X.Y.Z.dmg) e a linha "SHA-256: …" no fim das notas — é dela que os apps tiram o hash para conferir o
 # arquivo antes de instalar. A página https://consciencia.eco.br/noosfera e o /noosfera/versao enxergam a release
 # nova em até 5 minutos.
 #
@@ -17,8 +17,8 @@ REPO=claudiogonzaga/noosfera-releases
 so="${1:?android|mac}"; versao="${2:?versão}"; arquivo="${3:?instalador}"; notas="${4:-}"; extra="${5:-}"
 [[ "$notas" == --* ]] && { extra="$notas"; notas=""; }
 case "$so" in
-  android) nome=Noosfera-Android.apk ;;
-  mac) nome=Noosfera-Mac.dmg ;;
+  android) nome="Noosfera-$versao.apk" ;;
+  mac) nome="Noosfera-$versao.dmg" ;;
   *) echo "plataforma: android ou mac" >&2; exit 1 ;;
 esac
 [[ -f "$arquivo" ]] || { echo "não achei $arquivo" >&2; exit 1; }
